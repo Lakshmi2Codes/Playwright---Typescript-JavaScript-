@@ -1,0 +1,23 @@
+Xpath - 
+//tagName[@attribute='attributeValue’]
+//tagName[text()='textvalue in DOM']
+//tagName[contains(@attribute, 'Partial value of the attribute')] 
+//tagname[contains(text(),' Partial text in my DOM' ')]
+(//tagName[@attribute='attributeValue'])[index]
+
+To select multiple options in dropdown:
+page.locator("#dropdownId").selectOption(["value1", "value2"]);
+
+To print all the values from dropdown:
+const totalvalues = await page.locator("//select[@id='createLeadForm_dataSourceId']/option").allTextContents()
+console.log(totalvalues);
+
+Advanced/Relative Xpath:
+Parent to child - ( parent realtive xpath)/(tagName of child)
+Grand parent to child - ( grand parent realtive xpath)/(tagName of grandchild)
+Child to parent - Child relative xpath/parent::parent tagName
+Grand child to grand parent - Grand child relative xpath/ancestor::grand parent tagName
+Elder Sibling to younger - (Elder sibling relative xpath)/following-sibling::tagName of younger)
+Younger sibling to elder - (Younger sibling relative xpath)/preceding-sibling::tagName of elder)
+Elder cousin to younger - (Elder cousin relative xpath)/following::tagName of younger)
+younger cousin to elder - (Younger cousin relative xpath)/preceding::tagName of elder)
